@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubu & Dudu | A Romantic Love Letter 💖</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* Custom Romantic Fonts */
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+    .font-greatvibes { font-family: 'Great Vibes', cursive; }
+    .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Floating Pink Hearts Keyframes */
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-15vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), 0 0 30px rgba(236, 72, 153, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(56, 189, 248, 0.7), 0 0 50px rgba(236, 72, 153, 0.5); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.15); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+
+    .animate-float-up { animation: floatUp 8s linear infinite; }
+    .animate-pulse-glow { animation: pulseGlow 3s infinite ease-in-out; }
+    .animate-heart-beat { animation: heartBeat 2s infinite ease-in-out; }
+
+    /* Glassmorphic Cards */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(224, 242, 254, 0.8);
+    }
+    .glass-panel-sky {
+      background: linear-gradient(135deg, rgba(240, 249, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(186, 230, 253, 0.6);
+    }
+    .glass-panel-pink {
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 207, 232, 0.6);
+    }
+
+    /* 3D Card Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f9ff; }
+    ::-webkit-scrollbar-thumb { background: #7dd3fc; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-jakarta overflow-x-hidden selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- ==================== 1. FLOATING HEARTS CONTAINER ==================== -->
+  <div id="heartsContainer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- ==================== 2. PASSWORD SCREEN (SECURITY GATE) ==================== -->
+  <div id="passwordScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-sky-100 via-sky-50 to-pink-100">
+    <div class="w-full max-w-md glass-panel p-8 sm:p-10 rounded-3xl shadow-2xl text-center relative border border-white/80">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-sky-400 to-pink-400 flex items-center justify-center text-white mx-auto mb-6 shadow-lg shadow-sky-400/30 animate-pulse-glow text-3xl">
+        🔒
+      </div>
+      <h1 class="text-3xl font-bold font-dancing text-slate-800 mb-2">Bubu & Dudu’s Secret Door 🌸</h1>
+      <p class="text-sm text-slate-600 mb-6">Enter the magic password to unlock our romantic love letter.</p>
+      
+      <form id="passwordForm" onsubmit="handlePasswordSubmit(event)" class="space-y-4">
+        <input type="text" id="passwordInput" placeholder="Type 'I love you'..." class="w-full py-3.5 px-4 rounded-2xl bg-white/90 border border-sky-200 text-center font-medium outline-none focus:ring-2 focus:ring-sky-300 shadow-inner" autofocus />
+        <p id="passwordError" class="text-xs text-pink-600 font-semibold hidden">Oopsie! Password is: <strong class="underline">I love you</strong> 💖</p>
+        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-400 hover:opacity-90 text-white font-semibold text-base shadow-lg shadow-sky-400/30 transition-all cursor-pointer">
+          Unlock Love Letter 💖
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN ROMANTIC WEBSITE (UNLOCKED) ==================== -->
+  <div id="mainWebsite" class="hidden min-h-screen relative z-10 pb-16">
+    
+    <!-- Top Header & Banner -->
+    <header class="py-10 px-4 text-center">
+      <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-sky-100 border border-sky-200 text-sky-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <span>✨ Forever & Always ✨</span>
+      </div>
+      <h1 class="text-5xl sm:text-6xl font-bold font-dancing text-slate-800">Bubu & Dudu 💖</h1>
+      <p class="text-slate-600 text-sm sm:text-base mt-2">A Heartfelt Declaration of Endless Love & Happiness</p>
+    </header>
+
+    <!-- SECTION A: ROMANTIC ENVELOPE & LOVE LETTER -->
+    <section class="max-w-3xl mx-auto px-4 mb-16">
+      <div id="envelopeClosed" onclick="openEnvelope()" class="cursor-pointer glass-panel-sky p-8 sm:p-12 rounded-3xl shadow-xl border-2 border-sky-200 text-center relative hover:scale-105 transition-transform">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-sky-400 to-pink-400 flex items-center justify-center mx-auto mb-6 shadow-xl text-4xl text-white animate-heart-beat">
+          💖
+        </div>
+        <span class="text-xs font-semibold text-sky-600 bg-white/80 py-1 px-3 rounded-full border border-sky-200 shadow-sm">Tap Wax Seal to Open 💌</span>
+        <h2 class="text-3xl font-bold font-dancing text-slate-800 mt-3">To My Precious Dudu 💖</h2>
+        <p class="text-xs text-slate-500 italic">From Your Ever-Loving Bubu • Sealed Forever</p>
+      </div>
+
+      <!-- Open Letter Content -->
+      <div id="envelopeOpened" class="hidden glass-panel p-8 sm:p-12 rounded-3xl shadow-2xl border border-sky-100 bg-white/95">
+        <div class="flex justify-between items-center pb-4 border-b border-sky-100 mb-6">
+          <h2 class="font-dancing font-bold text-3xl text-sky-600">My Sweetest Dudu 🌸</h2>
+          <button onclick="closeEnvelope()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-50 text-sky-600 hover:bg-sky-100">Close Letter ✉️</button>
+        </div>
+        <div class="space-y-4 text-base leading-relaxed text-slate-700">
+          <p>From the very moment you entered Bubu’s world, everything became brighter, softer, and so much sweeter. Life before you was just a sequence of ordinary days, but with you, every single second is a precious memory waiting to be cherished. You are the gentle sunshine that wakes Bubu’s heart each morning and the calm moonlight that brings me peace at night.</p>
+          <p>Whenever Bubu looks at Dudu, I see my happiest home, my best friend, my soulmate, and my entire universe wrapped into one person. Your laughter is Bubu’s favorite melody, your warm smile is my favorite view, and your gentle embrace is where I feel safest.</p>
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50 to-pink-50 border border-sky-200 text-center my-4">
+            <p class="font-dancing font-bold text-xl text-pink-600">“I don’t just love you for who you are, Dudu; I love who Bubu becomes whenever I am by your side.”</p>
+          </div>
+          <p>Thank you for every little thing you do—for the late night conversations, the silly giggles, the warm hugs, and the unwavering kindness you pour into my life.</p>
+          <p>I promise to stand by your side through every sunshine and every storm. Bubu promises to hold your hand when you are tired, to listen when you need to talk, to make Dudu smile when you are down, and to love you more tomorrow than I do today.</p>
+          <p class="text-right font-dancing text-2xl font-bold text-slate-800 pt-4">Forever & Always Yours,<br><span class="text-sky-600">Bubu 💖</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: BUBU & DUDU PHOTO GALLERY -->
+    <section class="max-w-5xl mx-auto px-4 mb-16">
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-bold font-dancing text-slate-800">Our Cherished Moments 📸</h2>
+        <p class="text-slate-600 text-sm mt-1">Four sweet memory pictures of Bubu & Dudu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto" id="photoGrid">
+        <!-- Photo Cards populated via JavaScript -->
+      </div>
+    </section>
+
+    <!-- SECTION C: WHY BUBU LOVES DUDU (REASONS CARDS) -->
+    <section class="max-w-5xl mx-auto px-4 mb-16">
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-bold font-dancing text-slate-800">Why Bubu Loves Dudu So Much 💖</h2>
+        <p class="text-slate-600 text-sm">Every reason is a promise straight from Bubu's heart</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="reasonsGrid">
+        <!-- Reasons Cards populated via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION D: LOVE DURATION CLOCK & INTERACTIVE HUGS -->
+    <section class="max-w-3xl mx-auto px-4 mb-16">
+      <div class="glass-panel-sky p-8 rounded-3xl border-2 border-sky-200 shadow-xl text-center">
+        <h2 class="text-4xl font-bold font-dancing text-slate-800 mb-2">Together In Love For... 💖</h2>
+        <p class="text-xs text-slate-600 mb-4">Every second spent with Dudu is a second Bubu treasures forever.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="glass-panel p-3 rounded-2xl border border-sky-200"><span id="timerDays" class="text-2xl font-bold text-sky-600">0</span><span class="block text-[10px] text-slate-500 uppercase">Days</span></div>
+          <div class="glass-panel p-3 rounded-2xl border border-sky-200"><span id="timerHours" class="text-2xl font-bold text-pink-500">0</span><span class="block text-[10px] text-slate-500 uppercase">Hours</span></div>
+          <div class="glass-panel p-3 rounded-2xl border border-sky-200"><span id="timerMinutes" class="text-2xl font-bold text-sky-600">0</span><span class="block text-[10px] text-slate-500 uppercase">Minutes</span></div>
+          <div class="glass-panel p-3 rounded-2xl border border-sky-200"><span id="timerSeconds" class="text-2xl font-bold text-pink-500">0</span><span class="block text-[10px] text-slate-500 uppercase">Seconds</span></div>
+        </div>
+        <div class="pt-4 border-t border-sky-100">
+          <h3 class="font-dancing font-bold text-xl text-slate-800 mb-3">Send Virtual Love To Dudu 💌</h3>
+          <div class="flex justify-center gap-3">
+            <button onclick="sendFlyEmoji('🫂')" class="py-2.5 px-5 rounded-2xl bg-sky-500 text-white text-xs font-semibold shadow hover:bg-sky-600 cursor-pointer">Send Hug 🫂</button>
+            <button onclick="sendFlyEmoji('💋')" class="py-2.5 px-5 rounded-2xl bg-pink-500 text-white text-xs font-semibold shadow hover:bg-pink-600 cursor-pointer">Send Kiss 💋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs text-slate-500 py-6 border-t border-sky-100">
+      <p>Made with Endless Love for Bubu & Dudu 💖 • Forever & Always</p>
+    </footer>
+
+  </div>
+
+  <!-- AUDIO PLAYER CONTROLLER (FLOATING) -->
+  <audio id="bgAudio" src="song.mp3" loop></audio>
+  <div class="fixed bottom-5 right-5 z-40">
+    <div class="glass-panel p-3 rounded-2xl border border-sky-200 shadow-xl flex items-center gap-3">
+      <span class="text-xs font-semibold text-slate-700">🎵 Background Song</span>
+      <button onclick="toggleAudioPlay()" class="py-1 px-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shadow cursor-pointer">▶️ Play/Pause</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. Password Protection Logic
+    function handlePasswordSubmit(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('passwordInput').value.trim().toLowerCase();
+      if (pwd === 'i love you') {
+        document.getElementById('passwordScreen').classList.add('hidden');
+        document.getElementById('mainWebsite').classList.remove('hidden');
+        startFloatingHearts();
+        startLoveTimer();
+      } else {
+        document.getElementById('passwordError').classList.remove('hidden');
+      }
+    }
+
+    // 2. Floating Hearts Spawner
+    function startFloatingHearts() {
+      const container = document.getElementById('heartsContainer');
+      const heartTypes = ['💖', '💕', '💗', '🌸'];
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'absolute bottom-0 animate-float-up select-none';
+        heart.innerText = heartTypes[i % heartTypes.length];
+        heart.style.left = Math.random() * 95 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        heart.style.animationDelay = (Math.random() * 6) + 's';
+        heart.style.opacity = Math.random() * 0.5 + 0.3;
+        container.appendChild(heart);
+      }
+    }
+
+    // 3. Envelope Toggle
+    function openEnvelope() {
+      document.getElementById('envelopeClosed').classList.add('hidden');
+      document.getElementById('envelopeOpened').classList.remove('hidden');
+    }
+    function closeEnvelope() {
+      document.getElementById('envelopeOpened').classList.add('hidden');
+      document.getElementById('envelopeClosed').classList.remove('hidden');
+    }
+
+    // 4. Photo Gallery Logic
+    let initialPhotos = [
+      { title: 'Our Sweet Beginning 🌸', caption: 'When Bubu first looked into Dudu’s eyes and knew something magical was starting.', date: 'Day One', url: 'photo1.jpg' },
+      { title: 'Warm Cuddles & Soft Smiles 🧸', caption: 'Hugging Dudu makes Bubu feel completely safe and peaceful.', date: 'Cozy Afternoon', url: 'photo2.jpg' },
+      { title: 'Late Night Talks & Stargazing 🌌', caption: 'Talking with Dudu about everything and nothing until morning.', date: 'Under Stars', url: 'photo3.jpg' },
+      { title: 'My Forever Comfort Place 💖', caption: 'Dudu’s smile is Bubu’s favorite view in the whole universe.', date: 'Every Day', url: 'photo4.jpg' }
+    ];
+
+    function renderPhotos() {
+      const grid = document.getElementById('photoGrid');
+      grid.innerHTML = '';
+
+      initialPhotos.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-3xl overflow-hidden shadow-lg border border-sky-100 p-4 flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden mb-3 bg-sky-50">
+              <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover" />
+              <div class="absolute top-2 left-2 bg-white/85 text-[11px] font-semibold text-sky-700 px-2.5 py-0.5 rounded-full shadow border border-white/60">
+                Memory ${idx + 1} • ${photo.date}
+              </div>
+            </div>
+            <h3 class="font-dancing font-bold text-2xl text-slate-800 mb-1">${photo.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">${photo.caption}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    renderPhotos();
+
+    // 5. Reasons Cards
+    const reasons = [
+      { title: 'Your Soft & Kind Heart 💓', text: 'Dudu’s kindness shines in everything you do. You make Bubu feel warm and cherished.' },
+      { title: 'How You Brighten Dark Days ☀️', text: 'Whenever Bubu is stressed, just one hug or smile from Dudu melts away every worry.' },
+      { title: 'Our Silly Cute Humor 🤭', text: 'Inside jokes and cute Bubu & Dudu bear impressions that make us laugh endlessly.' },
+      { title: 'Your Unwavering Care 🧸', text: 'Remembering small details, making sure Bubu eats well and feels loved every second.' },
+      { title: 'The Peace In Your Embrace 🌿', text: 'Resting my head on Dudu’s chest and hearing your steady heartbeat is Bubu’s comfort place.' },
+      { title: 'Our Dreamed Future 🌈', text: 'Knowing that Bubu gets to spend every tomorrow with Dudu makes every morning bright.' }
+    ];
+    function renderReasons() {
+      const grid = document.getElementById('reasonsGrid');
+      reasons.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = 'glass-panel-sky p-6 rounded-3xl border border-sky-200 text-center';
+        card.innerHTML = `<h3 class="font-dancing font-bold text-2xl text-slate-800 mb-2">${r.title}</h3><p class="text-xs text-slate-600">${r.text}</p>`;
+        grid.appendChild(card);
+      });
+    }
+    renderReasons();
+
+    // 6. Love Timer (Starting October 5, 2025)
+    function startLoveTimer() {
+      const startDate = new Date('2025-10-05T00:00:00');
+      setInterval(() => {
+        const now = new Date();
+        const diff = Math.max(0, now.getTime() - startDate.getTime());
+        document.getElementById('timerDays').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('timerHours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById('timerMinutes').innerText = Math.floor((diff / 1000 / 60) % 60);
+        document.getElementById('timerSeconds').innerText = Math.floor((diff / 1000) % 60);
+      }, 1000);
+    }
+
+    // 7. Audio Control
+    function initAudio() {
+      const audio = document.getElementById('bgAudio');
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+    }
+    initAudio();
+
+    const handleGesture = () => {
+      const audio = document.getElementById('bgAudio');
+      if (audio && audio.paused) {
+        audio.play().catch(() => {});
+      }
+    };
+    window.addEventListener('click', handleGesture);
+    window.addEventListener('touchstart', handleGesture);
+    window.addEventListener('keydown', handleGesture);
+
+    function toggleAudioPlay() {
+      const audio = document.getElementById('bgAudio');
+      if (audio.paused) audio.play(); else audio.pause();
+    }
+
+    // 8. Flying Emojis
+    function sendFlyEmoji(emoji) {
+      const el = document.createElement('div');
+      el.innerText = emoji;
+      el.style.position = 'fixed';
+      el.style.bottom = '100px';
+      el.style.left = (Math.random() * 80 + 10) + 'vw';
+      el.style.fontSize = '40px';
+      el.style.zIndex = '999';
+      el.style.transition = 'transform 2s ease-out, opacity 2s ease-out';
+      document.body.appendChild(el);
+      setTimeout(() => {
+        el.style.transform = 'translateY(-80vh) scale(1.5)';
+        el.style.opacity = '0';
+      }, 50);
+      setTimeout(() => el.remove(), 2100);
+    }
+  </script>
+</body>
+</html>
